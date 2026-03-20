@@ -19,4 +19,14 @@ public class Product {
     private Boolean isActive;
     private ProductCreatedAt createdAt;
     private ProductUpdateAt updatedAt;
+
+    public Product (boolean status, Product product) {
+        this.id = product.getId();
+        this.name = product.getName();
+        this.description = product.getDescription();
+        this.unitMeasure = product.getUnitMeasure();
+        this.isActive = status;
+        this.createdAt = product.getCreatedAt();
+        this.updatedAt = ProductUpdateAt.generate();
+    }
 }

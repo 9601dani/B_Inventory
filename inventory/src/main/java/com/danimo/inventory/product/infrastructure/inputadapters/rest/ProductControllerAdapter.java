@@ -1,10 +1,7 @@
 package com.danimo.inventory.product.infrastructure.inputadapters.rest;
 
 import com.danimo.inventory.common.infrastructure.annotations.WebAdapter;
-import com.danimo.inventory.product.application.inputadapters.CreatingProductInputPort;
-import com.danimo.inventory.product.application.inputadapters.FindAllProductInputPort;
-import com.danimo.inventory.product.application.inputadapters.FindByIdProductInputPort;
-import com.danimo.inventory.product.application.inputadapters.UpdateProductInputPort;
+import com.danimo.inventory.product.application.inputadapters.*;
 import com.danimo.inventory.product.application.outputadapters.persistence.FindingProductByIdOutputPort;
 import com.danimo.inventory.product.application.usecases.createproduct.CreateProductDto;
 import com.danimo.inventory.product.domain.Product;
@@ -33,14 +30,17 @@ public class ProductControllerAdapter {
     private final FindAllProductInputPort findAllProductInputPort;
     private final FindByIdProductInputPort findByIdProductInputPort;
     private final UpdateProductInputPort updateProductInputPort;
+    private final ChangeStatusProductoInputPort changeStatusProductInputPort;
 
     @Autowired
     public ProductControllerAdapter(CreatingProductInputPort creatingProductInputPort, FindAllProductInputPort findAllProductInputPort,
-                                    FindByIdProductInputPort findByIdProductInputPort, UpdateProductInputPort updateProductInputPort) {
+                                    FindByIdProductInputPort findByIdProductInputPort, UpdateProductInputPort updateProductInputPort,
+                                    ChangeStatusProductoInputPort changeStatusProductInputPort) {
         this.creatingProductInputPort = creatingProductInputPort;
         this.findAllProductInputPort = findAllProductInputPort;
         this.findByIdProductInputPort = findByIdProductInputPort;
         this.updateProductInputPort = updateProductInputPort;
+        this.changeStatusProductInputPort = changeStatusProductInputPort;
     }
 
     @Operation(
@@ -110,6 +110,21 @@ public class ProductControllerAdapter {
     @Transactional
     public ResponseEntity<ProductResponse> updateProduct(@RequestBody UpdateProductRequest dto) {
         Product product = updateProductInputPort.updateProduct(dto.toDomain());
+        return ResponseEntity.ok(ProductResponse.fromDomain(product));
+    }
+
+    @Operation(
+            summary = "Cambiar el estado un producto",
+            description = "Devuelve el producto actualizado."
+    )
+    @ApiResponses(value = {
+            @ApiResponse(responseCode = "200", description = "Producto actualizado"),
+            @ApiResponse(responseCode = "404", description = "Producto no actualizado")
+    })
+    @PutMapping("/{id}/status/{status}")
+    @Transactional
+    public ResponseEntity<ProductResponse> updateStatusProduct(@PathVariable String id, @PathVariable boolean status) {
+        Product product = changeStatusProductInputPort.changeStatus(UUID.fromString(id), status);
         return ResponseEntity.ok(ProductResponse.fromDomain(product));
     }
 
