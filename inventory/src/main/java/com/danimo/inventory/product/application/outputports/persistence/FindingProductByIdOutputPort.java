@@ -1,4 +1,4 @@
-package com.danimo.inventory.product.application.outputadapters.persistence;
+package com.danimo.inventory.product.application.outputports.persistence;
 
 import com.danimo.inventory.product.domain.Product;
 

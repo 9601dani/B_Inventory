@@ -2,9 +2,9 @@ package com.danimo.inventory.product.application.usecases.changestatus;
 
 import com.danimo.inventory.common.application.annotations.UseCase;
 import com.danimo.inventory.common.application.exceptions.EntityNotFoundException;
-import com.danimo.inventory.product.application.inputadapters.ChangeStatusProductoInputPort;
-import com.danimo.inventory.product.application.outputadapters.persistence.FindingProductByIdOutputPort;
-import com.danimo.inventory.product.application.outputadapters.persistence.StoringProductOutputPort;
+import com.danimo.inventory.product.application.inputports.ChangeStatusProductoInputPort;
+import com.danimo.inventory.product.application.outputports.persistence.FindingProductByIdOutputPort;
+import com.danimo.inventory.product.application.outputports.persistence.StoringProductOutputPort;
 import com.danimo.inventory.product.domain.Product;
 import org.springframework.beans.factory.annotation.Autowired;
 

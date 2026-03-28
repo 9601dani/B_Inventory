@@ -1,8 +1,7 @@
 package com.danimo.inventory.product.infrastructure.inputadapters.rest;
 
 import com.danimo.inventory.common.infrastructure.annotations.WebAdapter;
-import com.danimo.inventory.product.application.inputadapters.*;
-import com.danimo.inventory.product.application.outputadapters.persistence.FindingProductByIdOutputPort;
+import com.danimo.inventory.product.application.inputports.*;
 import com.danimo.inventory.product.application.usecases.createproduct.CreateProductDto;
 import com.danimo.inventory.product.domain.Product;
 import com.danimo.inventory.product.infrastructure.inputadapters.rest.dto.CreateProductRequest;

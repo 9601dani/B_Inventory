@@ -1,10 +1,10 @@
 package com.danimo.inventory.product.infrastructure.outputadapters.persistence;
 
 import com.danimo.inventory.common.infrastructure.annotations.PersistenceAdapter;
-import com.danimo.inventory.product.application.outputadapters.persistence.FindingAllProductOutputPort;
-import com.danimo.inventory.product.application.outputadapters.persistence.FindingProductByIdOutputPort;
-import com.danimo.inventory.product.application.outputadapters.persistence.FindingProductByNameOutputPort;
-import com.danimo.inventory.product.application.outputadapters.persistence.StoringProductOutputPort;
+import com.danimo.inventory.product.application.outputports.persistence.FindingAllProductOutputPort;
+import com.danimo.inventory.product.application.outputports.persistence.FindingProductByIdOutputPort;
+import com.danimo.inventory.product.application.outputports.persistence.FindingProductByNameOutputPort;
+import com.danimo.inventory.product.application.outputports.persistence.StoringProductOutputPort;
 import com.danimo.inventory.product.domain.Product;
 import com.danimo.inventory.product.infrastructure.outputadapters.persistence.entity.ProductDbEntity;
 import com.danimo.inventory.product.infrastructure.outputadapters.persistence.entity.mapper.ProductPersistenceMapper;

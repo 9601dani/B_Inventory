@@ -1,8 +1,7 @@
-package com.danimo.inventory.product.application.inputadapters;
+package com.danimo.inventory.product.application.inputports;
 
 import com.danimo.inventory.product.domain.Product;
 
-import java.util.List;
 import java.util.UUID;
 
 public interface FindByIdProductInputPort {
